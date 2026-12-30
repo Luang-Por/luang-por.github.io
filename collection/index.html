@@ -1,0 +1,64 @@
+<!doctype html><html lang="th">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทสวดและคติความเชื่อ • สารบัญ LunarWisdom</title>
+<meta name="description" content="ดัชนีเรื่องอิติปิโส ๘ ทิศ ตะกรุดไมยราพณ์ เหรียญจันทร์เสี้ยว และคติทนสิทธิ์ พร้อมฉบับเปรียบเทียบและแหล่งที่มา">
+<link rel="icon" href="assets/lotus.svg"><link rel="stylesheet" href="common.css"><script defer src="common.js"></script>
+<style>
+main{width:min(1120px,92vw);margin:48px auto 64px}
+h1,h2{font-family:var(--serif);line-height:1.4}h1{font-size:clamp(32px,4.5vw,58px);margin:6px 0}
+h2{font-size:clamp(22px,2vw,28px);margin:6px 0}
+main p{margin:8px 0 18px;max-width:66ch;color:#465d55}
+small{font-weight:600;color:var(--gold)}
+.filter{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.filter>*{font:inherit;border:1px solid #cdcdbf;color:var(--ink);border-radius:12px;background:white;min-width:0;padding:10px 16px}
+input{flex:1 1 300px}select{max-width:100%}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{background:#fffefa;border:1px solid var(--edge);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+article[hidden]{display:none}
+article img,.inscription{display:block;width:100%;height:220px;object-fit:contain;background:#eee9dc}
+.inscription{display:grid;place-content:center;background:radial-gradient(ellipse at center,#185e54,#113e3a);color:#ffebbd;text-align:center;font:500 clamp(17px,5.2vw,24px)/1.9 var(--serif);word-spacing:.34em}
+.body{padding:23px;display:flex;flex-direction:column;flex:1}
+.body p{font-size:16px}article a{color:var(--jade);font-weight:600;text-underline-offset:4px}
+a.action{margin-top:auto;display:block;text-decoration:none}
+a:hover{color:var(--gold)}.supplement{font-size:14px;margin-top:8px}
+#count{font-size:14px}details{border-top:1px solid var(--edge);margin-top:36px;padding-top:20px;font-size:15px}
+summary{cursor:pointer}details a{color:var(--jade)}
+@media(max-width:740px){.items{grid-template-columns:1fr}main{margin-top:28px}select{width:100%}.filter{margin:20px 0}}
+</style></head>
+<body><header data-library></header>
+<main>
+<small>LunarWisdom　 /　 ฉบับอ่าน พ.ศ. ๒๕๗๐</small>
+<h1>บทสวดและคติความเชื่อ</h1>
+<p>เลือกอ่านตามหัวเรื่อง พลิกดูจุดที่ต้นฉบับเล่าต่างกัน หรือย้อนดูที่มาของแต่ละสำนวนจากท้ายบท</p>
+<div class="filter"><input id="q" type="search" placeholder="ค้นชื่อเรื่อง วัด หรือคำเรียกอื่น" aria-label="ค้นเรื่องในคลัง"><select id="type" aria-label="หัวเรื่อง"><option value="">ทุกหัวเรื่อง</option><option>บทสวดและคาถา</option><option>เครื่องรางและคติความเชื่อ</option></select></div>
+<p id="count" role="status">4 หัวเรื่อง จากต้นฉบับ HTML 17 ไฟล์</p>
+<div class="items">
+<article data-n="1" data-key="itipiso mantra อิติปิโสแปดทิศ หลวงพ่อเล็ก มหาระงับ สะท้อน">
+<div class="inscription" aria-hidden="true">อิ ติ ปิ โส ภะ คะ วา อะ<br>ระ หัง สัม มา สัม พุท โธ วิช<br>ชา จะ ระ ณะ สัม ปัน โน สุ</div>
+<div class="body"><small>บทสวดและคาถา　/　ตารางอ่าน</small><h2>อิติปิโส ๘ ทิศ</h2>
+<p>เปลี่ยนจากการอ่านตามแถวเป็นการอ่านลงตามแนวตั้ง และดูว่าพยางค์ชุดเดียวกันปรากฏตรงไหนในคาถามหาระงับ</p>
+<a class="action" href="mantra/">เปิดตารางบทสวด →</a></div></article>
+<article data-n="5" data-key="crescent เหรียญหล่อ หลวงพ่อโสก วัดปากคลองบางครก">
+<img src="crescent/WaningMoon.jpg" alt="เหรียญหล่อจันทร์เสี้ยวจากต้นฉบับ">
+<div class="body"><small>เครื่องรางและคติความเชื่อ　/　เหรียญหล่อ</small><h2>จันทร์เสี้ยว หลวงพ่อโสก</h2>
+<p>ขยายภาพเหรียญ เทียบรายนามครูบาอาจารย์ และตรวจถ้อยคำในสำนวนที่ต่างกันจากเอกสารห้าฉบับ</p>
+<a class="action" href="crescent/">อ่านเรื่องเหรียญจันทร์เสี้ยว →</a><a class="supplement" href="crescent/#compare">เทียบฉบับดั้งเดิมทั้งห้า</a></div></article>
+<article data-n="7" data-key="maiyarap mayarap ม้ายราบ หลวงพ่อกุน วัดพระนอน ตะกรุดเงิน">
+<img src="maiyarap/Maiyarap_Silver.jpg" alt="ตะกรุดเนื้อเงินในเอกสารไมยราพณ์">
+<div class="body"><small>เครื่องรางและคติความเชื่อ　/　ตะกรุด</small><h2>ไมยราพณ์สะกดทัพ</h2>
+<p>อ่านบทอาราธนา สำรวจหลักฐานในภาพถ่าย และฟังประวัติบอกเล่าประกอบเอกสาร 20 หน้า</p>
+<a class="action" href="maiyarap/">เปิดฉบับรวมไมยราพณ์ →</a><a class="supplement" href="maiyarap/#materials">เทียบเนื้อทองแดง ตะกั่ว และเงิน</a></div></article>
+<article data-n="4" data-key="rhinohorn rhinoceros horn นอนิล นอน้ำผึ้ง อนุรักษ์">
+<img src="rhino-horn/RhinoHorn.jpg" alt="ภาพประกอบจากเอกสารคติทนสิทธิ์">
+<div class="body"><small>เครื่องรางและคติความเชื่อ　/　ทนสิทธิ์</small><h2>นอแรดในคติทนสิทธิ์</h2>
+<p>ทำความเข้าใจคำเรียกในตำนาน แยกข้อเล่าจากคำตีความ และอ่านเรื่องการอนุรักษ์สัตว์ป่า</p>
+<a class="action" href="rhino-horn/">เปิดบทอ่านเปรียบเทียบ →</a></div></article>
+</div>
+<details><summary>ที่มา การจัดหมวด และสิทธิ์ในเอกสาร</summary><p>คลังรวมต้นฉบับจาก 000 และ Data Society จำนวน 17 ไฟล์ HTML มี 15 เนื้อหาที่ต่างกัน บัญชีแยกแหล่งที่มา พาธ รุ่น และค่าตรวจสอบไฟล์ รายการที่มีเนื้อหาซ้ำยังคงมีที่มาของตนเอง คำบอกเล่าแสดงมุมมองตามความเชื่อของฉบับนั้น</p>
+<a href="provenance.json">บัญชีไฟล์ต้นฉบับ</a> · <a href="https://github.com/Luang-Por/luang-por.github.io/tree/archive/collection-2570">คลังสำเนา</a> · <a href="/">หลวงพ่อสด วัดปากน้ำ</a></details>
+</main><footer data-library></footer>
+<script>
+const q=document.getElementById('q'),t=document.getElementById('type');
+function filter(){let n=0,total=0;for(const a of document.querySelectorAll('article')){const s=(a.textContent+' '+a.dataset.key).toLowerCase().replace(/๘/g,'8');a.hidden=!s.includes(t.value)||!q.value.toLowerCase().replace(/๘/g,'8').trim().split(/\s+/).every(w=>s.includes(w));if(!a.hidden){n++;total+=Number(a.dataset.n)}}document.getElementById('count').textContent=n?n+' หัวเรื่อง จากต้นฉบับ HTML '+total+' ไฟล์':'ไม่พบเรื่องที่ตรงกัน ลองใช้คำอื่นหรือเลือกทุกหัวเรื่อง'}
+q.oninput=t.onchange=filter;
+</script></body></html>

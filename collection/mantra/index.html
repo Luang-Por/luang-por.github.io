@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อิติปิโส ๘ ทิศ • ตารางอ่านบทสวด | LunarWisdom</title>
+<meta name="description" content="สำรวจบทอิติปิโส ๕๖ พยางค์ อ่านทีละแถวหรือคอลัมน์และเทียบสำนวนตามต้นฉบับ">
+<link rel="stylesheet" href="../common.css"><link rel="icon" href="../assets/lotus.svg">
+<script defer src="../common.js"></script>
+<style>
+main{max-width:1140px;width:92%;margin:auto;padding:45px 0 12px}
+.top,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.top{justify-content:space-between}.tag{color:var(--gold);font-size:15px;letter-spacing:.05em;margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.4;margin:.4em 0}
+h1{font-size:clamp(42px,5vw,72px);margin:.22em 0 .1em}
+h2{font-size:clamp(25px,3vw,34px)}
+p{max-width:64ch;margin:.5em 0 1.1em}
+button,a.jump{background:#fffefb;color:var(--jade);font:inherit;cursor:pointer;padding:8px 17px;min-height:44px;border:1px solid #cccbb6;border-radius:24px;text-decoration:none;font-size:15px}
+button:hover,a.jump:hover{background:#f3edd9}button[aria-pressed=true],#walk{background:var(--jade);color:white;border-color:var(--jade)}
+.work{margin:24px 0 28px;display:grid;grid-template-columns:1.12fr 1fr;gap:20px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);padding:clamp(5px,1.3vw,20px);gap:clamp(2px,.35vw,6px);border-radius:20px;background:#ebe7d7;align-self:center}
+#board button{border:none;border-radius:9px;padding:1px 0;min-width:0;min-height:36px;color:var(--ink);font-family:var(--serif);font-size:clamp(16px,2.1vw,25px);line-height:1.4;font-weight:600;aspect-ratio:1;width:100%;transition:background .3s}
+#board .tile.active{background:#136256;color:white}
+#board .tile.step{background:#965914;color:white}
+aside{background:#f2f5eb;border:1px solid #dce2cf;border-radius:20px;padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
+#phrase{font:600 clamp(21px,2.3vw,30px)/1.65 var(--serif);color:var(--jade);margin:.45em 0}
+#reading{scroll-margin-top:16px}#reading .actions{margin-top:1em}#counter{font-variant-numeric:tabular-nums}
+section{margin:44px 0}
+details{padding:17px 3px;border-top:1px solid var(--edge)}summary{font-size:18px;font-weight:600;cursor:pointer}
+.verse{margin:16px auto 0;background:white;border-radius:18px;border:1px solid var(--edge);padding:18px 12px;white-space:pre-line;text-align:center;font:500 clamp(18px,2vw,23px)/2 var(--serif)}
+.part{padding:4px 18px;margin:2px;font:inherit;border-radius:12px}
+.notes{padding:28px;background:#fcf2df;border-inline-start:4px solid #b78c40;border-radius:0 18px 18px 0}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#list button{text-align:left;border-radius:14px;padding:14px 20px;font-size:16px;line-height:1.7}
+#list b{font-family:var(--serif);display:block;font-size:20px}
+@media(max-width:860px){.work,#list{grid-template-columns:1fr}#board{width:min(100%,560px);margin:auto}main{padding-top:26px}}
+@media(max-width:460px){.actions{gap:6px}button,a.jump{padding-inline:12px}#board button{font-size:clamp(13px,4vw,17px);border-radius:5px}#board{border-radius:12px}aside{padding:17px}.top{gap:5px}.tag{font-size:14px}}
+@media print{#board .active{border:2px solid}.actions,#lang{display:none}details>*{display:block}aside,.verse{break-inside:avoid}}
+</style></head>
+<body><header data-library></header>
+<main><div class="top"><p class="tag" data-en="Buddhist recitation · Eight passages">บทสวดและคาถา · ห้องอ่าน</p><button id="lang" lang="en">English</button></div>
+<h1 data-en="Itipiso in eight directions">อิติปิโส ๘ ทิศ</h1>
+<p data-en="Read the 56 syllables across seven rows. Choose a column to follow its seven syllables down the page and compare the resulting verse with the source notes.">บทสวด ๕๖ พยางค์เรียงตามแนวนอน ๗ แถว ลองเลือกคอลัมน์แล้วอ่านจากบนลงล่าง จะได้บทสั้น ๘ บท บทละ ๗ พยางค์</p>
+<div id="reading" class="actions"><button id="down" data-en="Read down" aria-pressed="true">อ่านตามทิศ ↓</button><button id="across" data-en="Read across" aria-pressed="false">บทเดิม →</button><button id="walk" data-en="Follow syllables">ไล่ทีละพยางค์</button><button id="reset" data-en="Reset">เริ่มใหม่</button></div>
+<div class="work"><div id="board" role="group" aria-label="ตารางอิติปิโส"></div>
+<aside><div aria-live="polite"><span class="tag" id="counter"></span><h2 id="name"></h2><div id="phrase"></div><p id="note"></p></div>
+<div class="actions"><button id="prev" data-en="Previous">← ก่อนหน้า</button><button id="next" data-en="Next">ถัดไป →</button><button id="copy" data-en="Copy">คัดลอกบท</button><span id="copied" role="status"></span></div></aside></div>
+<section><h2 data-en="Index of verses">ดัชนีบทสวดทั้งแปด</h2><div id="list"></div></section>
+<section class="notes"><h2 data-en="Why the names differ">เมื่อชื่อบทต่างกัน</h2>
+<p data-en="The main table calls verse one the Seven-Bearer Post. A note gives that name to verse two. Both readings are kept distinct.">ในตารางหลัก บทแรกชื่อกระทู้เจ็ดแบก แต่หมายเหตุบันทึกว่าอีกสำนวนหนึ่งเรียกบทที่สองด้วยชื่อนี้ จึงควรเทียบจากพยางค์ที่ขึ้นต้นด้วย</p>
+<p data-en="A note attributed to the teaching of Luang Por Phra Rajabrahmayan at Wat Tha Sung also names verse five the Himaphan Forest Roar. The table assigns this name to verse seven. These are textual traditions, without a claim of efficacy.">หมายเหตุที่กล่าวถึงคำสอนของหลวงพ่อพระราชพรหมยาน (มหาวีระ ถาวโร) วัดท่าซุง เรียกบทที่ห้า “ภะ สัม สัม วิ สะ เท ภะ” ว่าบทตวาดป่าหิมพานต์ ส่วนตารางใช้ชื่อนี้กับบทที่เจ็ด คำอธิบายเป็นคติที่ต้นฉบับบันทึกไว้</p></section>
+<section><h2 data-en="Three associated texts">บทอ่านที่เกี่ยวข้อง</h2>
+<details><summary data-en="Maha Rangap • select a passage to see its origin">คาถาตะกรุดมหาระงับพิสดาร</summary>
+<p data-en="The eight embedded lines follow the order 1, 5, 6, 7, 8, 2, 3, 4. Select a line to return to its column.">บทแทรกทั้งแปดเรียงลำดับ ๑ ๕ ๖ ๗ ๘ ๒ ๓ ๔ แตะวรรคที่มีกรอบเพื่อดูตำแหน่งในตาราง</p>
+<div class="verse">&quot;โอมมหาระงับ หลับสิ้นทั้งบ้าน
+โอมชิดมหาชิด โอมปิดมหาปิด สิทธิสวาหับ&quot;
+
+นะปิดตา โมปิดใจ พุทปิดปาก ธาปิดหู ยะหลับนิ่งอยู่
+
+อิติปาระมิตาติงสา ระงับอินทรา
+อิติสัพพัญญู มาคะตา ระงับพรัหมา
+อิติโพธิ มะนุปปัตโต ระงับมนุสสา
+อิติปิโส จะเตนะโม ระงับทิสา
+
+<button class="part" data-col="0">อิระชาคะตะระสา</button>
+<button class="part" data-col="4">ภะสัมสัมวิสะเทภะ</button>
+<button class="part" data-col="5">คะพุทปันทูธัมวะคะ</button>
+<button class="part" data-col="6">วาโธโนอะมะมะวา</button>
+<button class="part" data-col="7">อะวิชสุนุตสานุสติ</button>
+<button class="part" data-col="1">ติหังจะโตโรถินัง</button>
+<button class="part" data-col="2">ปิสัมระโลปุสัตพุท</button>
+<button class="part" data-col="3">โสมาณะกะริถาโธ</button>
+
+&quot;พุทธัง ศัตรูร้าย นะจังงังถอย อย่านะละสัง
+พระพุทธังปิด พระธัมมังปิด พระสังฆังปิด
+พระพุทธเจ้าแผลงฤทธิ์ ปิดทวารทั้งเก้า&quot;</div></details>
+<details><summary data-en="Reflection • Luang Por Thet, Wat Sa Thale">คาถาสะท้อนกลับ ของหลวงพ่อเทศ วัดสระทะเล</summary><div class="verse">ตั้งนะโมฯ ๓ จบ
+พุทโธ อะระหัง พุทธังรักษา
+ผู้คนทั้งหลายคิดร้ายตัวข้า อนัตตา สูญเปล่า
+ธัมโม อะระหัง ธัมมังรักษา
+ฝูงสัตว์ทั้งหลายคิดร้ายตัวข้า อนัตตา สูญเปล่า
+สังโฆ อะระหัง สังฆังรักษา
+ฝูงผีทั้งหลายคิดร้ายตัวข้า อนัตตาสูญเปล่า</div></details>
+<details><summary data-en="Great Reflection • Luang Por Kuai, transmitted by Pho Khru Phat">พระคาถามหาสะท้อน ของหลวงพ่อกวย ถ่ายทอดโดยพ่อครูผาด</summary><div class="verse">ตั้งนะโมฯ ๓ จบ
+นะกั้น โมกาง พุทขวางไว้ ธามามิได้ ยะหวนกลับ
+พระอะระหัง จุติปัด พุทธังปก ธัมมังปิด สังฆังมิด
+นะอะปัดสะ นะโมปัดวะ พุทธะปัดสะ
+พุทธัง
+พระอะระหังกันหะ
+ธัมมัง
+พระอะระหังกันหะ
+สังฆัง
+พระอะระหังกันหะ
+สัมมาทางไหน สัมไปทางนั้น</div></details>
+</section>
+<div data-editions="mantra"></div>
+</main><footer data-library></footer>
+<script>
+const [grid,names,namesEn]=[[["อิ", "ติ", "ปิ", "โส", "ภะ", "คะ", "วา", "อะ"], ["ระ", "หัง", "สัม", "มา", "สัม", "พุท", "โธ", "วิช"], ["ชา", "จะ", "ระ", "ณะ", "สัม", "ปัน", "โน", "สุ"], ["คะ", "โต", "โล", "กะ", "วิ", "ทู", "อะ", "นุต"], ["ตะ", "โร", "ปุ", "ริ", "สะ", "ธัม", "มะ", "สา"], ["ระ", "ถิ", "สัต", "ถา", "เท", "วะ", "มะ", "นุส"], ["สา", "นัง", "พุท", "โธ", "ภะ", "คะ", "วา", "ติ"]], ["กระทู้เจ็ดแบก", "ฝนแสนห่า", "นารายณ์เคลื่อนสมุทร", "นารายณ์ถอดจักร", "นารายณ์ขว้างจักรตรึงไตรภพ", "นารายณ์พลิกแผ่นดิน", "ตวาดป่าหิมพานต์", "นารายณ์แปลงรูป"], ["Seven-Bearer Post", "Ten Thousand Rains", "Narayana Moves the Ocean", "Narayana Removes the Discus", "Narayana Throws Discus Across Three Realms", "Narayana Overturns the Earth", "Himaphan Forest Roar", "Narayana Shape-Shifter"]];
+const byId=id=>document.getElementById(id), cells=[], indexButtons=[];
+const notes=['คติเรื่องความคงกระพัน','เปรียบการแคล้วคลาดกับการเดินผ่านสายฝน','สำนวนเกี่ยวกับน้ำมนต์และพิธีชำระ','ต้นฉบับเชื่อมโยงบทนี้กับการชำระเช่นเดียวกับบทที่สาม','สำนวนเกี่ยวกับการขจัดสิ่งรบกวน มีชื่อเรียกอีกแบบในหมายเหตุ','เปรียบการพลิกแผ่นดินกับการเปลี่ยนเหตุร้ายให้กลายเป็นดี','ตารางใช้ชื่อตวาดป่าหิมพานต์ โปรดอ่านเทียบหมายเหตุ','เปรียบการเปลี่ยนรูปลักษณ์กับการไม่เป็นที่จดจำ'];
+const gloss=['A traditional association with invulnerability.','The image of walking through rain unharmed.','Associated with water in purification rituals.','The source relates this to the third passage.','Associated with warding off disturbances. Compare the alternate title below.','Turning the earth is a metaphor for reversing misfortune.','The table uses the Forest Roar title. Compare the note below.','Changing form evokes passing unrecognised.'];
+let col=true,i=0,en=false,timer=null;
+const columns=names.map((_,c)=>grid.map(row=>row[c]));
+const num=n=>en?String(n):String(n).replace(/\d/g,d=>'๐๑๒๓๔๕๖๗๘๙'[d]);
+const line=()=>(col?columns:grid)[i];
+const label=(b,t,eng)=>b.textContent=en?eng:t;
+const stop=()=>{clearInterval(timer);timer=null;cells.forEach(c=>c.classList.remove('step'));label(byId('walk'),'ไล่ทีละพยางค์','Follow syllables')};
+function draw(focus=false){
+ stop();byId('copied').textContent='';
+ byId('down').setAttribute('aria-pressed',col);byId('across').setAttribute('aria-pressed',!col);
+ cells.forEach((c,n)=>{let on=(col?n%8:Math.floor(n/8))===i;c.classList.toggle('active',on);c.setAttribute('aria-pressed',on);c.setAttribute('aria-label',(en?'Row ':'แถว ')+num(Math.floor(n/8)+1)+(en?', column ':' คอลัมน์ ')+num(n%8+1)+' '+c.textContent)});
+ byId('counter').textContent=(col?(en?'Column ':'ทิศที่ '):(en?'Row ':'แถวที่ '))+num(i+1)+' / '+num(col?8:7);
+ byId('name').textContent=col?(en?namesEn:names)[i]:(en?'Original order':'บทสวดเดิม');
+ byId('note').textContent=col?(en?gloss:notes)[i]:(en?'Continue with the next row, reading left to right.':'อ่านจากซ้ายไปขวา แล้วต่อด้วยแถวถัดไป');
+ byId('phrase').textContent=line().join(' ');
+ indexButtons.forEach((b,n)=>{b.querySelector('b').textContent=num(n+1)+' · '+(en?namesEn:names)[n];b.setAttribute('aria-pressed',col&&i===n)});
+ if(focus){byId('reading').scrollIntoView();cells[i].focus({preventScroll:true})}
+}
+grid.flat().forEach((v,n)=>{const b=document.createElement('button');b.className='tile';b.textContent=v;b.onclick=()=>{i=col?n%8:Math.floor(n/8);draw()};
+ b.onkeydown=e=>{let offset={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];if(!offset)return;e.preventDefault();let dest=cells[(n+56+offset)%56];dest.focus();dest.click()};
+ cells.push(b);byId('board').append(b)});
+columns.forEach((v,n)=>{const b=document.createElement('button');b.append(document.createElement('b'),v.join(' '));b.onclick=()=>{col=true;i=n;draw(true)};indexButtons.push(b);byId('list').append(b)});
+document.querySelectorAll('.part').forEach(b=>b.onclick=()=>{col=true;i=Number(b.dataset.col);draw(true)});
+byId('next').onclick=()=>{i=(i+1)%(col?8:7);draw()};
+byId('prev').onclick=()=>{const n=col?8:7;i=(i+n-1)%n;draw()};
+byId('down').onclick=byId('reset').onclick=()=>{col=true;i=0;draw()};
+byId('across').onclick=()=>{col=false;i=0;draw()};
+byId('walk').onclick=()=>{
+ if(timer){stop();return}
+ let n=0;
+ function step(){cells.forEach(c=>c.classList.remove('step'));if(n===line().length){stop();return}cells[col?n*8+i:i*8+n].classList.add('step');n++}
+ label(byId('walk'),'หยุด','Stop');timer=setInterval(step,800);step()
+};
+byId('copy').onclick=async()=>{try{await navigator.clipboard.writeText(line().join(' '));label(byId('copied'),'คัดลอกแล้ว','Copied')}catch{const range=document.createRange();range.selectNodeContents(byId('phrase'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);label(byId('copied'),'เลือกข้อความแล้ว กดคัดลอก','Text selected. Use Copy.')}};
+byId('lang').onclick=()=>{en=!en;document.querySelector('main').lang=en?'en':'th';byId('lang').textContent=en?'ไทย':'English';
+document.querySelectorAll('[data-en]').forEach(x=>{x.dataset.th??=x.textContent;x.textContent=en?x.dataset.en:x.dataset.th});draw()};
+draw();
+</script></body></html>
